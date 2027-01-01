@@ -2,7 +2,7 @@
 
 A privacy-first, lightweight desktop web browser built from the Firefox source tree.
 
-[![Version](https://img.shields.io/badge/version-v0.1-beta-blue)](#status)
+
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-1f6feb)](#planned-releases--targets)
 [![License](https://img.shields.io/badge/license-MPL--2.0-green)](#license)
 
