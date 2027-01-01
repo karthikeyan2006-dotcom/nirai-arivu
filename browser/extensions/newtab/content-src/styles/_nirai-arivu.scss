@@ -1,0 +1,236 @@
+/* stylelint-disable stylelint-plugin-mozilla/use-design-tokens */
+
+:root {
+  --nirai-pill-radius: 999px;
+  --nirai-search-radius: 8px;
+  --nirai-canvas: #faf8f4;
+  --nirai-elevated: #fff;
+  --nirai-text: #1c1915;
+  --nirai-muted: #6e665c;
+  --nirai-border: rgba(140, 90, 43, 16%);
+  --nirai-glow: rgba(217, 155, 82, 18%);
+  --nirai-ambient: radial-gradient(circle at 50% 0%, rgba(217, 155, 82, 18%) 0%, #faf8f4 65%);
+  --nirai-champagne: #e6c17a;
+  --nirai-amber: #c88b3a;
+  --nirai-bronze: #8c5a2b;
+  --newtab-background-color: var(--nirai-canvas);
+  --newtab-text-primary-color: var(--nirai-text);
+  --newtab-text-secondary-color: var(--nirai-muted);
+  --newtab-background-color-secondary: var(--nirai-elevated);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --nirai-canvas: #faf8f4;
+    --nirai-elevated: #fff;
+    --nirai-text: #1c1915;
+    --nirai-muted: #6e665c;
+    --nirai-border: rgba(140, 90, 43, 16%);
+    --nirai-glow: rgba(217, 155, 82, 18%);
+    --nirai-ambient: radial-gradient(circle at 50% 0%, rgba(217, 155, 82, 18%) 0%, #faf8f4 65%);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nirai-canvas: #181615;
+    --nirai-elevated: #24211e;
+    --nirai-text: #f5f2eb;
+    --nirai-muted: #b9b1a7;
+    --nirai-border: rgba(245, 242, 235, 18%);
+    --nirai-glow: rgba(217, 155, 82, 12%);
+    --nirai-ambient: radial-gradient(circle at 50% 0%, rgba(217, 155, 82, 10%) 0%, #181615 65%);
+  }
+}
+
+body {
+  background-color: var(--nirai-canvas);
+  background-image: var(--nirai-ambient);
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--nirai-text);
+}
+
+#root .outer-wrapper,
+#root .nova-outer-wrapper {
+  background: transparent;
+  color: var(--nirai-text);
+  min-height: 100vh;
+  padding: 0;
+}
+
+#root .nova-outer-wrapper .container {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+}
+
+#root .nova-outer-wrapper .content-main {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root .nova-outer-wrapper .content {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding-inline: var(--space-xlarge);
+  width: 100%;
+}
+
+#root .outer-wrapper .newtab-main {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root .body-wrapper,
+#root .content-full-width,
+#root .sidebar-inline-end,
+#root .personalizeButtonWrapper,
+#root .prefs-button,
+#root .wallpaper-attribution,
+#root .nova-outer-wrapper .sidebar-inline-start {
+  display: none;
+}
+
+#root .nova-outer-wrapper .content > :not(.logo-and-wordmark-wrapper, .search-wrapper) {
+  display: none;
+}
+
+#root .logo-and-wordmark-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 var(--space-xlarge);
+}
+
+#root .logo-and-wordmark {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+}
+
+#root .logo-and-wordmark .logo {
+  background: #1c1915;
+  border: 1px solid var(--nirai-amber);
+  border-radius: var(--nirai-pill-radius);
+  box-sizing: border-box;
+  height: 64px;
+  position: relative;
+  width: 64px;
+}
+
+#root .logo-and-wordmark .logo::before {
+  border: 1px solid var(--nirai-champagne);
+  border-radius: var(--nirai-pill-radius);
+  content: "";
+  inset: var(--space-small);
+  position: absolute;
+}
+
+#root .logo-and-wordmark .logo::after {
+  background: var(--nirai-champagne);
+  content: "";
+  height: 8px;
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  transform: rotate(45deg);
+  width: 8px;
+}
+
+#root .logo-and-wordmark .wordmark {
+  background: url("chrome://branding/content/firefox-wordmark.svg") no-repeat center;
+  background-size: 180px auto;
+  display: inline-block;
+  fill: var(--nirai-text);
+  height: 48px;
+  margin: var(--space-medium) 0 0;
+  width: 200px;
+}
+
+#root .search-wrapper {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: min(620px, 100%);
+}
+
+#root .search-inner-wrapper {
+  height: 52px;
+  margin: 0 auto;
+  max-width: 620px;
+  width: 100%;
+}
+
+#root .search-inner-wrapper :is(moz-urlbar, moz-newtab-searchbar) {
+  --content-search-handoff-ui-background-color: var(--nirai-elevated);
+  --content-search-handoff-ui-color: var(--nirai-text);
+  --content-search-handoff-ui-fill: var(--nirai-muted);
+  --content-search-handoff-ui-caret-color: var(--nirai-text);
+  --content-search-handoff-ui-unfocused-border-color: var(--nirai-border);
+  --content-search-handoff-ui-fakefocus-border-color: var(--nirai-champagne);
+  --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent;
+  --content-search-handoff-ui-fakefocus-box-shadow-outer: transparent;
+  --urlbar-background-color: var(--nirai-elevated);
+  --urlbar-background-color-focus: var(--nirai-elevated);
+  --urlbar-background-border: 1px solid var(--nirai-border);
+  --urlbar-background-border-focused: 1px solid transparent;
+  --urlbar-border-radius: var(--nirai-search-radius);
+  --urlbarview-border-radius: var(--nirai-search-radius);
+  --urlbar-background-border-radius: var(--nirai-search-radius);
+  --urlbar-background-outline-focused: none;
+
+  background-color: var(--nirai-elevated);
+  border: 1px solid var(--nirai-border);
+  border-radius: var(--nirai-search-radius);
+  box-sizing: border-box;
+  color: var(--nirai-text);
+  transition:
+    border-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+#root .search-inner-wrapper :is(moz-urlbar, moz-newtab-searchbar):is([focused], [fakefocus], :focus-within) {
+  background-image:
+    linear-gradient(var(--nirai-elevated), var(--nirai-elevated)),
+    linear-gradient(135deg, var(--nirai-champagne) 0%, var(--nirai-amber) 55%, var(--nirai-bronze) 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-color: transparent;
+  box-shadow: 0 0 18px var(--nirai-glow);
+}
+
+@media (forced-colors) {
+  body {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  #root .search-inner-wrapper :is(moz-urlbar, moz-newtab-searchbar) {
+    background: Field;
+    border: 1px solid FieldText;
+    box-shadow: none;
+  }
+
+  #root .search-inner-wrapper :is(moz-urlbar, moz-newtab-searchbar):is([focused], [fakefocus], :focus-within) {
+    outline: 2px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion) {
+  #root .search-inner-wrapper :is(moz-urlbar, moz-newtab-searchbar) {
+    transition: none;
+  }
+}
+
+/* stylelint-enable stylelint-plugin-mozilla/use-design-tokens */

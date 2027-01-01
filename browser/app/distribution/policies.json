@@ -1,0 +1,32 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "Snippets": false,
+      "Locked": true
+    },
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "normal_installed",
+        "private_browsing": true
+      }
+    },
+    "3rdparty": {
+      "Extensions": {
+        "uBlock0@raymondhill.net": {
+          "adminSettings": "{\"selectedFilterLists\":[\"ublock-filters\",\"ublock-privacy\",\"ublock-badware\",\"ublock-quick-fixes\",\"ublock-unbreak\",\"easylist\",\"easyprivacy\",\"ublock-annoyances\",\"urlhaus-1\",\"plowe-0\"],\"userSettings\":{\"advancedUserEnabled\":false,\"popupBlock\":true}}"
+        }
+      }
+    }
+  }
+}
