@@ -4244,3 +4244,24 @@ pref("toolkit.telemetry.enabled", false);
 pref("toolkit.telemetry.unified", false);
 pref("toolkit.telemetry.archive.enabled", false);
 
+
+// === Nirai Arivu: Disable Updater, Crash Reports, Safe Browsing & Background Pings ===
+pref("app.update.auto", false);
+pref("breakpad.reportURL", "");
+pref("browser.crashReports.unsubmittedCheck.enabled", false);
+pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
+
+// Disable keyless Safe Browsing so settings match actual state
+pref("browser.safebrowsing.malware.enabled", false);
+pref("browser.safebrowsing.phishing.enabled", false);
+pref("browser.safebrowsing.downloads.enabled", false);
+pref("browser.safebrowsing.downloads.remote.enabled", false);
+pref("browser.safebrowsing.downloads.remote.url", "");
+pref("browser.safebrowsing.blockedURIs.enabled", false);
+pref("browser.safebrowsing.id", "nirai-arivu");
+
+// Disable background add-on / CDM / OpenH264 download pings
+pref("extensions.update.enabled", false);
+pref("media.gmp-widevinecdm.autoupdate", false);
+pref("media.gmp-gmpopenh264.enabled", false);
+pref("media.gmp-gmpopenh264.autoupdate", false);
