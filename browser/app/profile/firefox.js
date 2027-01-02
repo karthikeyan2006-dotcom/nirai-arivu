@@ -4216,3 +4216,31 @@ pref(
 // Enable native Fire button in the toolbar
 pref("browser.fireButton.enabled", true);
 pref("browser.fireButton.flow", "panel");
+
+// === Nirai Arivu Hardening & Performance Defaults ===
+pref("browser.contentblocking.category", "strict");
+pref("network.trr.mode", 3);
+pref("network.trr.uri", "https://dns.quad9.net/dns-query");
+pref("browser.sessionstore.privacy_level", 2);
+pref("privacy.resistFingerprinting", false);
+pref("privacy.fingerprintingProtection", true);
+
+// Disable region/location pings on first launch
+pref("browser.region.network.url", "");
+pref("browser.search.geoip.url", "");
+
+// Enable hardware video decoding (VA-API) and WebRender for Intel Iris Xe
+pref("media.ffmpeg.vaapi.enabled", true);
+pref("gfx.webrender.all", true);
+
+// Tune process count for 16 GB RAM
+pref("dom.ipc.processCount", 4);
+pref("dom.ipc.processCount.webIsolated", 2);
+
+// Disable telemetry/healthreport submission
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("toolkit.telemetry.enabled", false);
+pref("toolkit.telemetry.unified", false);
+pref("toolkit.telemetry.archive.enabled", false);
+

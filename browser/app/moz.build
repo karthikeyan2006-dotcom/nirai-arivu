@@ -312,3 +312,10 @@ SOURCE_HEADERS += [
     "ApplicationData.h",
     "BrowserDefines.h",
 ]
+
+FINAL_TARGET_FILES.distribution += [
+    "distribution/policies.json",
+]
+FINAL_TARGET_FILES.distribution.extensions += [
+    "distribution/extensions/uBlock0@raymondhill.net.xpi",
+]
