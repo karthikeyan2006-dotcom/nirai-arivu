@@ -1292,8 +1292,8 @@ pref("browser.tabs.min_inactive_duration_before_unload", 180000);
 // Nirai Arivu Memory Saver Policy Manager.
 pref("nirai.memorySaver.enabled", true);
 pref("nirai.memorySaver.mode", "balanced");
-pref("nirai.memorySaver.balancedTimeoutMs", 900000);
-pref("nirai.memorySaver.aggressiveTimeoutMs", 180000);
+pref("nirai.memorySaver.balancedTimeoutMs", 1800000);
+pref("nirai.memorySaver.aggressiveTimeoutMs", 900000);
 pref("nirai.memorySaver.sweepIntervalMs", 60000);
 
 // Does middleclick paste of clipboard to new tab button
@@ -4265,3 +4265,4 @@ pref("extensions.update.enabled", false);
 pref("media.gmp-widevinecdm.autoupdate", false);
 pref("media.gmp-gmpopenh264.enabled", false);
 pref("media.gmp-gmpopenh264.autoupdate", false);
+pref("nirai.memorySaver.conservativeTimeoutMs", 3600000);

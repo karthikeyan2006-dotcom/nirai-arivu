@@ -10,22 +10,31 @@ import { TabUnloader } from "moz-src:///browser/components/tabbrowser/TabUnloade
 
 const ENABLED_PREF = "nirai.memorySaver.enabled";
 const MODE_PREF = "nirai.memorySaver.mode";
+const CONSERVATIVE_TIMEOUT_PREF = "nirai.memorySaver.conservativeTimeoutMs";
 const BALANCED_TIMEOUT_PREF = "nirai.memorySaver.balancedTimeoutMs";
 const AGGRESSIVE_TIMEOUT_PREF = "nirai.memorySaver.aggressiveTimeoutMs";
 const SWEEP_INTERVAL_PREF = "nirai.memorySaver.sweepIntervalMs";
 const MEMORY_SAVER_PREFS = [
   ENABLED_PREF,
   MODE_PREF,
+  CONSERVATIVE_TIMEOUT_PREF,
   BALANCED_TIMEOUT_PREF,
   AGGRESSIVE_TIMEOUT_PREF,
   SWEEP_INTERVAL_PREF,
 ];
+
+const MIN_SWEEP_INTERVAL_MS = 10000;
+const DEFAULT_SWEEP_INTERVAL_MS = 60000;
+const DEFAULT_CONSERVATIVE_MS = 60 * 60 * 1000; // 60 min
+const DEFAULT_BALANCED_MS = 30 * 60 * 1000; // 30 min
+const DEFAULT_AGGRESSIVE_MS = 15 * 60 * 1000; // 15 min
 
 class MemorySaverPolicyManagerImpl {
   #windows = new Set();
   #listeners = new WeakMap();
   #lastActive = new WeakMap();
   #timer = null;
+  #currentInterval = null;
   #observingMemoryPressure = false;
   #observingPrefs = false;
   #nativeInitialized = false;
@@ -76,24 +85,29 @@ class MemorySaverPolicyManagerImpl {
       onUnload,
     });
 
+    // Seed restored/existing tabs with now so they get a full grace period on startup.
     const now = Date.now();
     for (const tab of win.gBrowser.tabs) {
-      this.#lastActive.set(
-        tab,
-        Number.isFinite(tab.lastAccessed) ? tab.lastAccessed : now
-      );
+      if (!this.#lastActive.has(tab)) {
+        this.#lastActive.set(tab, now);
+      }
     }
 
     this.#configure();
   }
 
-  observe(_subject, topic) {
+  observe(_subject, topic, data) {
     if (topic == "nsPref:changed") {
       this.#configure();
     } else if (topic == "memory-pressure") {
-      if (this.#mode() == "balanced" && this.#isEnabled()) {
-        void this.#sweep();
+      if (!this.#isEnabled()) {
+        return;
       }
+      const isUrgent =
+        data == "low-memory" ||
+        data == "low-memory-ongoing" ||
+        data == "heap-minimize";
+      void this.#sweep({ underPressure: isUrgent });
     }
   }
 
@@ -105,20 +119,40 @@ class MemorySaverPolicyManagerImpl {
     const mode = Services.prefs.getStringPref(MODE_PREF, "balanced");
     return ["conservative", "balanced", "aggressive"].includes(mode)
       ? mode
-      : "conservative";
+      : "balanced";
+  }
+
+  #timeoutForMode(mode) {
+    if (mode == "aggressive") {
+      return Math.max(
+        0,
+        Services.prefs.getIntPref(AGGRESSIVE_TIMEOUT_PREF, DEFAULT_AGGRESSIVE_MS)
+      );
+    }
+    if (mode == "conservative") {
+      return Math.max(
+        0,
+        Services.prefs.getIntPref(
+          CONSERVATIVE_TIMEOUT_PREF,
+          DEFAULT_CONSERVATIVE_MS
+        )
+      );
+    }
+    return Math.max(
+      0,
+      Services.prefs.getIntPref(BALANCED_TIMEOUT_PREF, DEFAULT_BALANCED_MS)
+    );
   }
 
   #configure() {
-    const mode = this.#mode();
-    const shouldRun =
-      this.#windows.size > 0 && this.#isEnabled() && mode != "conservative";
-
-    if (this.#timer) {
-      clearInterval(this.#timer);
-      this.#timer = null;
-    }
+    const shouldRun = this.#windows.size > 0 && this.#isEnabled();
 
     if (!shouldRun) {
+      if (this.#timer) {
+        clearInterval(this.#timer);
+        this.#timer = null;
+        this.#currentInterval = null;
+      }
       if (this.#observingMemoryPressure) {
         Services.obs.removeObserver(this, "memory-pressure");
         this.#observingMemoryPressure = false;
@@ -126,44 +160,39 @@ class MemorySaverPolicyManagerImpl {
       return;
     }
 
-    const interval = Math.max(
-      1000,
-      Services.prefs.getIntPref(SWEEP_INTERVAL_PREF, 60000)
+    const rawInterval = Services.prefs.getIntPref(
+      SWEEP_INTERVAL_PREF,
+      DEFAULT_SWEEP_INTERVAL_MS
     );
-    this.#timer = setInterval(() => void this.#sweep(), interval);
+    const interval = Math.max(MIN_SWEEP_INTERVAL_MS, rawInterval);
 
-    if (mode == "balanced" && !this.#observingMemoryPressure) {
+    // Only restart the interval timer when it is not running or its duration changed.
+    if (!this.#timer || this.#currentInterval !== interval) {
+      if (this.#timer) {
+        clearInterval(this.#timer);
+      }
+      this.#currentInterval = interval;
+      this.#timer = setInterval(
+        () => void this.#sweep({ underPressure: false }),
+        interval
+      );
+    }
+
+    if (!this.#observingMemoryPressure) {
       Services.obs.addObserver(this, "memory-pressure");
       this.#observingMemoryPressure = true;
-    } else if (mode != "balanced" && this.#observingMemoryPressure) {
-      Services.obs.removeObserver(this, "memory-pressure");
-      this.#observingMemoryPressure = false;
     }
   }
 
-  async #sweep() {
-    if (
-      this.#sweeping ||
-      !this.#isEnabled() ||
-      !["balanced", "aggressive"].includes(this.#mode()) ||
-      !Services.prefs.getBoolPref("browser.tabs.unloadOnLowMemory", true) ||
-      TabUnloader._isUnloading
-    ) {
+  async #sweep({ underPressure = false } = {}) {
+    if (this.#sweeping || !this.#isEnabled() || TabUnloader._isUnloading) {
       return;
     }
 
     const mode = this.#mode();
-    const timeoutPref =
-      mode == "aggressive" ? AGGRESSIVE_TIMEOUT_PREF : BALANCED_TIMEOUT_PREF;
-    const idleDuration = Math.max(
-      0,
-      Services.prefs.getIntPref(
-        timeoutPref,
-        mode == "aggressive" ? 180000 : 900000
-      )
-    );
+    const idleDuration = underPressure ? 0 : this.#timeoutForMode(mode);
     const now = Date.now();
-    const hasIdleCandidate = [...this.#windows].some(win =>
+    const hasCandidate = [...this.#windows].some(win =>
       win.gBrowser.tabs.some(tab => {
         const lastActive = this.#lastActive.get(tab);
         return (
@@ -176,7 +205,7 @@ class MemorySaverPolicyManagerImpl {
         );
       })
     );
-    if (!hasIdleCandidate) {
+    if (!hasCandidate) {
       return;
     }
 
@@ -201,7 +230,6 @@ class MemorySaverPolicyManagerImpl {
 
         if (
           !this.#isEnabled() ||
-          this.#mode() == "conservative" ||
           TabUnloader._isUnloading ||
           tab.pinned ||
           tab.selected ||
@@ -219,7 +247,6 @@ class MemorySaverPolicyManagerImpl {
 
         if (gBrowser.discardBrowser(tab)) {
           tab.updateLastUnloadedByTabUnloader();
-          return;
         }
       }
     } catch (error) {
