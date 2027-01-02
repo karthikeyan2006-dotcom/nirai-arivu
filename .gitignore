@@ -438,3 +438,6 @@ CLAUDE.local.md
 
 # MFBT test result logs
 mfbt/zmij/test/output
+
+packaging/appimage/NiraiArivu.AppDir/
+packaging/appimage/out/
