@@ -372,7 +372,7 @@ addon-detail-group-label-quarantined-domains =
 # recommendation. As such, we hard code "Firefox" and avoid personalising
 # language like the words "our" or "we".
 addon-badge-recommended4 =
-  .title = Firefox only recommends extensions that meet standards for security and performance
+  .title = Nirai Arivu only recommends extensions that meet standards for security and performance
 # We hard code "Mozilla" in the string below because the extensions are built
 # by Mozilla and we don't want forks to display "by Fork".
 addon-badge-line4 =

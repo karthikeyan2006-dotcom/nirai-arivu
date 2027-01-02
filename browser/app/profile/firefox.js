@@ -4212,3 +4212,7 @@ pref(
   "general.useragent.override",
   "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"
 );
+
+// Enable native Fire button in the toolbar
+pref("browser.fireButton.enabled", true);
+pref("browser.fireButton.flow", "panel");

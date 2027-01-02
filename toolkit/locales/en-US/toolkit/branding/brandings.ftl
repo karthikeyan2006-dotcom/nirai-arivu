@@ -14,15 +14,15 @@
 ## For further details, consult:
 ## https://mozilla-l10n.github.io/styleguides/mozilla_general/#brands-copyright-and-trademark
 
--monitor-brand-name = Firefox Monitor
+-monitor-brand-name = Nirai Arivu Monitor
 -monitor-brand-short-name = Monitor
 -mozmonitor-brand-name = Mozilla Monitor
 -pocket-brand-name = Pocket
 -mozilla-vpn-brand-name = Mozilla VPN
--profiler-brand-name = Firefox Profiler
--relay-brand-name = Firefox Relay
+-profiler-brand-name = Nirai Arivu Profiler
+-relay-brand-name = Nirai Arivu Relay
 -relay-brand-short-name = Relay
--firefox-enterprise-brand-name = Firefox Enterprise
+-firefox-enterprise-brand-name = Nirai Arivu Enterprise
 -thunderbird-brand-name = Mozilla Thunderbird
 -thunderbird-brand-short-name = Thunderbird
 -mdn-brand-name = MDN Web Docs
@@ -32,21 +32,21 @@
 
 # “Suggest” can be localized, “Firefox” must be treated as a brand
 # and kept in English.
--firefox-suggest-brand-name = Firefox Suggest
+-firefox-suggest-brand-name = Nirai Arivu Suggest
 
 # ”Home" can be localized, “Firefox” must be treated as a brand
 # and kept in English.
--firefox-home-brand-name = Firefox Home
+-firefox-home-brand-name = Nirai Arivu Home
 
 # View" can be localized, “Firefox” must be treated as a brand
 # and kept in English.
--firefoxview-brand-name = Firefox View
+-firefoxview-brand-name = Nirai Arivu View
 
-# Firefox Labs is the name for a page in Settings to allow users to learn about
+# Nirai Arivu Labs is the name for a page in Settings to allow users to learn about
 # experimental and in-development features, and turn those features on and off.
 # The "Labs" portion can be localized, “Firefox” must be treated as a brand
 # and kept in English.
--firefoxlabs-brand-name = Firefox Labs
+-firefoxlabs-brand-name = Nirai Arivu Labs
 
 -smart-window-brand-name =
     { $plural-form ->
